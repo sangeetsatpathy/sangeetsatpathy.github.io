@@ -1,30 +1,142 @@
 export const projects = [
   {
+    slug: "turtlebot-autonomous-navigation",
+    title: "TurtleBot Autonomous Navigation",
+    category: "Stanford · CS137A · Robot Autonomy",
+    year: "2026",
+    role: "Developer (Course Final Project)",
+    tech: ["ROS", "LiDAR", "Motion Planning", "Trajectory Tracking", "Object Detection", "Localization & Mapping"],
+    image: "/images/turtlebot.svg",
+    imageAlt: "Illustration of a robot in a maze, scanning with LiDAR and following a planned path to a target object",
+    summary: "A full autonomy stack for a LiDAR- and camera-equipped TurtleBot that maps a maze and searches it for a specific object.",
+    description: `The final project for Stanford's Principles of Robot Autonomy course: implementing a full autonomy stack for a TurtleBot equipped with LiDAR and a camera, which maps out a maze and searches it for a specific object.
+
+The stack covers the whole pipeline: an exploration algorithm to decide where to go next, motion planning and trajectory tracking to get there, localization and mapping to know where the robot is and what the maze looks like, and object detection to recognize the target once it comes into view.`,
+    links: [],
+    media: [],
+    sections: [],
+  },
+  {
+    slug: "ayomide-autotune",
+    title: "Ayomide: Custom Autotune Algorithm",
+    category: "Signal Processing · Audio · Algorithms",
+    year: "2026",
+    role: "Co-Developer (with Abdul-Bazit Alamutu & Andrew Mendes)",
+    tech: ["MATLAB", "DSP", "FFT", "Pitch Detection", "Sinc Interpolation", "Filtering"],
+    image: "/images/ayomide.jpg",
+    imageAlt: "Frequency spectrum of a sung note with detected spike regions highlighted, above its lowpassed and high-passed versions",
+    summary: "Upload a song, sing along, and get your vocals back autotuned. Built on a custom frequency-domain pitch detector and formant-preserving pitch shifter.",
+    description: `Ayomide lets you upload your favorite song, sing along with it, and get your performance back autotuned and ready to download.
+
+Beyond the standard signal processing building blocks (like Hann windowing), the core pieces were designed from scratch: an O(n) spike-region detector, a harmonic scoring function that estimates the fundamental frequency of a noisy vocal signal, and a formant-preserving pitch shifter based on windowed sinc interpolation. The custom algorithms performed comparably to mainstream approaches.`,
+    links: [
+      { label: "Code", url: "https://github.com/sangeetsatpathy/ayomide/tree/main" },
+    ],
+    media: [],
+    sections: [
+      {
+        title: "Detecting Spike Regions",
+        content: `The spectrum of a sung note is a set of sharp spikes (the harmonics) on top of noise, and the first job is to find where each spike starts and ends. A lowpass filter first smooths out the jaggedness of the raw spectrum. A high-pass filter then acts as a kind of "derivative" filter: it is close to zero wherever the spectrum is flat, and swings away from zero at the edges of a spike.
+
+A frequency is considered "dead" when the high-passed magnitude is within tau of zero, where tau is a percentage of the maximum value so the detector works for loud and soft signals alike. A two-pointer pass tracks how long the current dead zone has lasted. When the signal breaks out of the dead zone, a spike begins. The spike only ends once a sustained dead zone follows it, so brief dips don't split a spike in two. One O(n) pass finds every spike window, and records the total energy inside each one for the pitch detector.`,
+      },
+      {
+        title: "Pitch Detection: Harmonic Scoring",
+        content: `The pitch of a note is its fundamental frequency f₀, the first spike in the harmonic series. Noise spikes make that hard to read off directly, and the tallest spike often isn't the fundamental at all.
+
+Instead, the tallest spike is treated as some harmonic of the fundamental, F = k·f₀. Dividing F by primes one at a time builds up the divisor k (÷2, then ÷2 again, gives ÷4). At each step, the best candidate is the one whose predicted harmonics best explain the observed spikes, and the search stops when dividing further no longer helps.
+
+Each candidate f₀ = c is scored by how much spike energy its harmonic series captures, minus a penalty for predicted harmonics that have no matching spike:
+
+Score(c) = captured energy − λ · (empty slots) · W / (number of spikes)
+
+Here captured energy is the summed weight of matched spikes and W is the summed weight of all spikes, so the penalty scales with the signal.`,
+      },
+      {
+        title: "Formant-Preserving Pitch Shifting",
+        content: `A voice's character lives in its spectral envelope (its formants), the curve that sits over the harmonics. Shifting pitch means multiplying every harmonic's frequency by a scaling factor. Doing only that also stretches the envelope, which makes the singer sound like a different person.
+
+To keep the voice intact, the harmonic magnitudes are treated as samples of a signal and reconstructed into a continuous envelope with windowed sinc interpolation, starting from the fundamental. The harmonics are then moved to their new frequencies, and each one's magnitude is rescaled to sit on the original envelope. The pitch changes while the vocal characteristics stay the same.`,
+      },
+      {
+        title: "Full Write-Up",
+        pdf: "/pdfs/ayomide_explained.pdf",
+      },
+    ],
+  },
+  {
     slug: "physics-based-simulation",
     title: "Physics-Based Simulation Projects",
     category: "Stanford · CS248B · Simulation",
     year: "2026",
     role: "Sole Developer",
-    tech: ["JavaScript", "Raymarching", "Collision Detection", "Spring Forces", "Particle Fluids"],
+    tech: ["JavaScript", "Continuous Collision Detection", "Inverse Kinematics", "Spline Interpolation", "Deformable Bodies", "Rigid Body Dynamics"],
     image: "/images/physics-sim.jpg",
     imageAlt: "Space-themed pinball game with flippers, asteroid obstacles, and a ring of green bumpers",
-    summary: "Physics simulation algorithms implemented from scratch in JavaScript, from pinball collisions to deformable models and particle-based fluids.",
-    description: `A series of physics-based simulation projects for Stanford's CS248B (Computer Graphics: Animation and Simulation), with every simulation algorithm implemented from scratch in JavaScript.
+    summary: "Simulation and animation algorithms implemented from scratch in JavaScript: pinball collisions, an IK animation tool, deformable blobs, and rigid-body trick shots.",
+    description: `A series of physics-based simulation and animation projects for Stanford's CS248B (Computer Graphics: Animation and Simulation), with every algorithm implemented from scratch in JavaScript.
 
-Examples include raymarching variants for ball-to-ball and ball-to-obstacle collisions in a pinball game, spring forces for deformable model simulations, and particle-based fluids.`,
+The projects cover continuous collision detection for a pinball game, an animation tool built on inverse kinematics and spline-based keyframe interpolation, a deformable-body simulation fast enough to handle 200 colliding blobs, and an implementation of a SIGGRAPH paper for designing rigid-body trick shots. Open each project below for details and videos.`,
     links: [
       { label: "Course Page", url: "https://stanford-cs248b.github.io/autumn25/" },
+      { label: "Trick Shot Paper (SIGGRAPH 2000)", url: "https://homes.cs.washington.edu/~jovan/papers/sigg00-rbedit.pdf" },
     ],
-    media: [
-      { type: "video", src: "/videos/ball_to_ball_collisions.mp4", alt: "Pinball ball-to-ball collisions" },
+    media: [],
+    sections: [
+      {
+        title: "Pinball: Ball-to-Ball Continuous Collision Detection",
+        content: `A pinball game with continuous collision detection (CCD) and restitution forces, where every ball is a rigid body. Collisions are found with raymarching CCD, so fast-moving balls can't tunnel through obstacles between frames.
+
+The game feels a little rough to play, because nearly all of my time went into the extension: ball-to-ball CCD. That case is much harder than ball-to-obstacle, since both objects are moving at once, not a ball against something static.
+
+Ball-to-ball CCD also had to be much faster. To optimize it, I assumed every shape is convex (any shape can be built from convex pieces), which lets CCD run only on obstacles in the direction the ball is moving. That allows much bigger time steps in cases that would otherwise force tiny ones, like a wall running parallel to the ball's path and very close to it.`,
+        media: [
+          { type: "video", src: "/videos/ball_to_ball_collisions.mp4", alt: "Pinball ball-to-ball collisions" },
+        ],
+      },
+      {
+        title: "Animation Tool: IK & Keyframe Interpolation",
+        content: `An animation tool that lets an animator define a character's joints (hinge joints, planar joints, and so on), then pose the character either directly through forward kinematics or by dragging it around with inverse kinematics. To make IK posing smooth, the animator can place pins that lock chosen joints in place.
+
+Once the character is posed, the animator saves that state as a keyframe. After a few keyframes are saved, the tool interpolates between them to bring the character to life. I implemented the IK solver and several interpolation splines, including Catmull-Rom and B-spline interpolation.
+
+As an extension, I animated a character inspired by Luffy from One Piece, who can stretch his limbs like rubber. On top of the base IK solver, I added a separate Joint Length Scaling Mode: there, IK leaves the joint angles alone and solves only for the joint lengths.`,
+        media: [
+          { type: "video", src: "/videos/keyframe_interpolation.mp4", alt: "Keyframe interpolation animation" },
+          { type: "video", src: "/videos/animation_timelapse.mp4", alt: "Timelapse of building the animation" },
+        ],
+      },
+      {
+        title: "Attack of the Blobs: Deformable Body Simulation",
+        content: `A simulation of deformable blobs that bounce off fixed spikes on the map and off each other. Each blob holds its shape through three restoring forces: a generalized spring force on each edge's length, a generalized spring force on the area the blob encloses, and a spring force on each pair of connected edges that restores the angle between them.
+
+The assignment also required the simulation to be fast and robust enough to fit 200 blobs on screen within a fixed time budget. For that I implemented fast point-edge, edge-edge, and blob-blob continuous collision detection, with broad-phase checks that quickly home in on where collisions might happen. Finally, I implemented the restitution and penalty forces that decide how blobs react once a collision is detected.
+
+The lesson from this one: I now understand why deformable bodies are so hard to simulate.`,
+        media: [
+          { type: "video", src: "/videos/attack_of_the_blobs.mp4", alt: "Attack of the Blobs simulation" },
+          { type: "image", src: "/images/attack_of_the_blobs_success.png", alt: "Attack of the Blobs: 200 blobs simulated successfully" },
+        ],
+      },
+      {
+        title: "Trick Shots: Interactive Manipulation of Rigid Body Simulations",
+        content: `An implementation of "Interactive Manipulation of Rigid Body Simulations" (Popović, Seitz, Erdmann, Popović, and Witkin, SIGGRAPH 2000), focused on designing trick shots. The user tweaks the object of interest so that, after bouncing through an obstacle course, it lands a trick shot: a hat trick, a bottle flip, a pinball shot, and a custom scene of my own where the object bounces 17 times before landing in the goal.
+
+Following the paper, the whole simulation is modeled as one long forward-kinematics chain through the time steps, so the user's desired outcome can be traced back to adjustments of the initial conditions. Collisions take some extra care (see the paper for the details).`,
+        media: [
+          { type: "video", src: "/videos/trickshot_hat_trick.mp4", alt: "Hat trick" },
+          { type: "video", src: "/videos/trickshot_bottle_flip.mp4", alt: "Bottle flip" },
+          { type: "video", src: "/videos/trickshot_pinball.mp4", alt: "Pinball trick shot" },
+          { type: "video", src: "/videos/trickshot_custom_scene.mp4", alt: "Custom trick shot: 17 bounces into the goal" },
+        ],
+      },
     ],
-    sections: [],
   },
   {
     slug: "task-agnostic-macpro",
     title: "Task-Agnostic MACPro",
     category: "Stanford · CS229 · Machine Learning",
-    year: "2025",
+    year: "2026",
     role: "Sole Researcher",
     tech: ["Python", "PyTorch", "QMIX", "SMAC", "CUSUM"],
     image: "/images/macpro.jpeg",
@@ -56,15 +168,15 @@ This project proposed a CUSUM-based online drift detector as a drop-in replaceme
     slug: "cs107e-laser-tag",
     title: "Distributed Laser Tag System",
     category: "Stanford · CS107E · Bare-Metal",
-    year: "2025",
+    year: "2026",
     role: "Lead Developer",
     tech: ["C", "Bare-Metal", "MangoPi", "IR", "RF", "SPI", "Interrupts"],
     image: "/images/107e.png",
     imageAlt: "Glowing lines of code on dark surface representing bare-metal programming",
     summary: "A fully distributed laser tag system built from scratch in bare-metal C on MangoPi hardware.",
-    description: `Built a real-time multiplayer laser tag system from scratch in bare-metal C, running directly on Raspberry Pi hardware without an operating system. The project focused on low-level systems programming, hardware interfacing, and distributed communication between multiple devices.
+    description: `Built a real-time multiplayer laser tag system from scratch in bare-metal C, running directly on MangoPi (RISC-V) hardware without an operating system. The project focused on low-level systems programming, hardware interfacing, and distributed communication between multiple devices.
 
-Each player device consists of a Raspberry Pi connected to an IR emitter (for shooting), IR receiver (for hit detection), RF transceiver, and physical trigger. When a player fires, the system emits an IR signal and simultaneously sends a wireless packet indicating a "shot" event. If another device detects the IR signal, it generates a "hit" event and communicates it back to a central controller.`,
+Each player device consists of a MangoPi connected to an IR emitter (for shooting), IR receiver (for hit detection), RF transceiver, and physical trigger. When a player fires, the system emits an IR signal and simultaneously sends a wireless packet indicating a "shot" event. If another device detects the IR signal, it generates a "hit" event and communicates it back to a central controller.`,
     links: [
       { label: "Code", url: "https://github.com/sangeetsatpathy/laser-tag-distributed-system" },
     ],

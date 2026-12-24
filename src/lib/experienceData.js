@@ -7,33 +7,37 @@ export const experiences = [
     logo: "/images/stanford_ee.jpeg",
     heroLabel: "Researcher @ Stanford ISL",
     period: "October 2026 – Present",
-    description: "Working on Reinforcement Learning for Robotics, Exploration, and Robot Simulations under Sanjay Lall's Group.",
-    details: `Working on Reinforcement Learning for Robotics, Exploration, and Robot Simulations under Sanjay Lall's Group at the Stanford Information Systems Laboratory (ISL).`,
+    description: "Working on Reinforcement Learning for Robotics, Exploration, and Robot Simulations under Sanjay Lall's Group. Investigating event-triggered exploration, optimal and safe robot exploration, and real-time simulation.",
+    details: `Working on Reinforcement Learning for Robotics, Exploration, and Robot Simulations under Sanjay Lall's Group at the Stanford Information Systems Laboratory (ISL).
+
+Investigating event-triggered exploration, optimal and safe robot exploration, and real-time simulation.`,
     media: [],
     sections: [],
   },
   {
     title: "Software Engineering Intern (Summer 2026)",
-    org: "Apple",
+    org: "Apple Ads",
     logo: "/images/apple.jpg",
     heroLabel: "Prev @ Apple",
     period: "June 2026 – September 2026",
-    description: "Working in the Apple Ads team. Developing high throughput, low latency internal sales analytics system.",
-    details: `Working within Apple's Ads reporting services team, contributing to a high-throughput, low-latency internal sales analytics system used to analyze large volumes of ingested advertising data.
-    The product will enable the Apple Sales team to examine, visualize, and share performance metrics of Appstore advertiser campaigns.
+    description: "Developed backend architecture for a high-throughput, low-latency sales analytics platform that let Apple Sales directly inspect, visualize, and share App Store campaign performance, reducing reporting turnaround from days to seconds.",
+    details: `Worked within Apple's Ads reporting services team, developing backend architecture for a high-throughput, low-latency sales analytics platform built on large volumes of ingested advertising data.
 
+The platform empowered the Apple Sales team to directly inspect, visualize, and share the performance of App Store advertiser campaigns, replacing manual engineering database pulls and reducing reporting turnaround from days to seconds.
 
-The system is designed for performance at scale — processing real-time data streams and surfacing insights to internal teams. Work involves backend development with a focus on efficiency, reliability, and minimal latency under high load.`,
+The system was designed for performance at scale, processing real-time data streams and surfacing insights to internal teams. The work focused on backend development, with an emphasis on efficiency, reliability, and minimal latency under high load.`,
     media: [],
     sections: [],
   },
   {
-    title: "Undergraduate Researcher",
+    title: "Researcher",
     org: "Stanford CHARM Lab",
     logo: "/images/charm.jpg",
-    period: "January 2026 – August 2026",
-    description: "Designed surgical training taskpads, trained YOLO object detection models for surgical cylinder identification, engineered drop-detection systems, and developed metrics pipelines for teleoperation analysis under Dr. Allison Okamura. This research has been accepted for presentation at IROS 2026.",
-    details: `Worked under PhD Student Mary Kate Gale and visiting Master's student Shujiro Shobayashi in the lab of Dr. Allison Okamura at Stanford's CHARM Lab. This research has been accepted for presentation at IROS 2026.
+    period: "January 2026 – September 2026",
+    description: "Conducted research in perception and human-robot interaction for dVRK surgical robotics under Dr. Allison Okamura: YOLO object detection and HSV segmentation for surgical objects, a real-time teleoperation metrics pipeline, and a sensor-integrated training taskpad. Presented at IROS 2026; journal manuscript under review at IEEE Transactions on Medical Robotics and Bionics.",
+    details: `Worked under PhD Student Mary Kate Gale and visiting Master's student Shujiro Shobayashi in the lab of Dr. Allison Okamura at Stanford's CHARM Lab, conducting research in perception and human-robot interaction for dVRK surgical robotics.
+
+Publication: Presented at IROS 2026; journal manuscript under review at IEEE Transactions on Medical Robotics and Bionics.
 
 Designed and built a surgical training taskpad from scratch — including conductive-paint peg detection, LED feedback circuitry, and Arduino firmware to emit lift/place signals for downstream analysis.
 
@@ -55,15 +59,15 @@ Engineered a drop-detection system using bounding-box velocity analysis, and pro
     title: "Software Engineer",
     org: "Stanford Student Space Initiative",
     logo: "/images/ssi.png",
-    period: "September 2025 – Present",
-    description: "Developing flight software for SAMWISE, an imaging CubeSat demonstrating star-tracking and enhanced attitude control. Contributed to an over-the-air (OTA) update system enabling in-orbit software deployment via radio, with automatic rollback to a safe version on failure.",
-    details: `Developing flight software for SAMWISE, an imaging CubeSat built to demonstrate next-generation small-satellite capabilities, including star-tracking and enhanced attitude control. The mission integrates deployable solar power, precision attitude sensing, and high-rate communications into a compact platform. My work contributes to the core software that coordinates and manages these systems.
+    period: "September 2025 – September 2026",
+    description: "Developed flight software for SAMWISE, an imaging CubeSat demonstrating star-tracking and enhanced attitude control. Contributed to an over-the-air (OTA) update system enabling in-orbit software deployment via radio, with automatic rollback to a safe version on failure.",
+    details: `Developed flight software for SAMWISE, an imaging CubeSat built to demonstrate next-generation small-satellite capabilities, including star-tracking and enhanced attitude control. The mission integrates deployable solar power, precision attitude sensing, and high-rate communications into a compact platform. My work contributed to the core software that coordinates and manages these systems.
 
 Contributed to an over-the-air (OTA) update system that enables in-orbit software deployment via radio. The system covers file transfer over the radio link, partitioned onboard storage, a controlled boot into the updated firmware, and automatic rollback to a safe version in the event of software failure, so a bad update can't strand the satellite.
 
 Another task: added a lightweight heartbeat-check mechanism for the Payload Raspberry Pi to improve subsystem robustness, allowing the spacecraft to detect an unresponsive payload and attempt automatic recovery.
 
-Working across the flight-software stack, including power management, subsystem coordination, and command-handling logic. The system is designed for autonomous operation, with safeguards to ensure stable imaging and communication throughout the mission. SAMWISE ultimately serves as a technology demonstrator showing how small satellites can execute sophisticated, multi-subsystem missions in low-Earth orbit.`,
+Worked across the flight-software stack, including power management, subsystem coordination, and command-handling logic. The system is designed for autonomous operation, with safeguards to ensure stable imaging and communication throughout the mission. SAMWISE ultimately serves as a technology demonstrator showing how small satellites can execute sophisticated, multi-subsystem missions in low-Earth orbit.`,
     media: [],
     sections: [],
   },
@@ -176,8 +180,8 @@ Applied knowledge of LTE-MBB and LTE-MTC cellular technologies to inform API des
     org: "theCoderSchool Palo Alto",
     logo: "/images/coderschool.jpeg",
     period: "February 2023 – March 2025",
-    description: "Taught Python and Java to elementary and middle school students on a 1:1 basis, developing and adapting curriculum to each student's level.",
-    details: `Taught Python and Java to elementary and middle school students on a 1:1 basis.
+    description: "Taught Python, Java, and Scratch to K-8 students on a 1:1 basis, tailoring curriculum to each student's knowledge level and interests.",
+    details: `Taught Python, Java, and Scratch to K-8 students on a 1:1 basis.
 
 Developed and modified curriculum as per each individual student's knowledge level, meeting them where they were and progressively building their skills.
 

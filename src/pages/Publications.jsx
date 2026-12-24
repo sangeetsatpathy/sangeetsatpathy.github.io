@@ -49,9 +49,9 @@ const researchPapers = [
   {
     title: "Investigating Optimal Movement Patterns Amongst Robotic Surgeons",
     type: "Research Paper",
-    venue: "Accepted for presentation at IROS 2026",
-    status: "Accepted",
-    description: "Analyzing teleoperation data from expert and novice robotic surgeons to identify movement signatures that correlate with surgical performance outcomes. Research done at Stanford's CHARM Lab under Dr. Allison Okamura. Accepted for presentation at IROS 2026.",
+    venue: "Presented at IROS 2026 · Journal manuscript under review at IEEE Transactions on Medical Robotics and Bionics",
+    status: "Presented",
+    description: "Analyzing teleoperation data from expert and novice robotic surgeons to identify movement signatures that correlate with surgical performance outcomes. Research done at Stanford's CHARM Lab under Dr. Allison Okamura. Presented at IROS 2026; a journal manuscript is under review at IEEE Transactions on Medical Robotics and Bionics.",
     links: [],
     pdfs: [],
   },

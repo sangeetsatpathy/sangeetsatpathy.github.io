@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="#2b2520"/>
+  <!-- occupancy grid -->
+  <g stroke="#3a322b" stroke-width="1">
+    <path d="M0 50H800M0 100H800M0 150H800M0 200H800M0 250H800M0 300H800M0 350H800M0 400H800M0 450H800M0 500H800M0 550H800"/>
+    <path d="M50 0V600M100 0V600M150 0V600M200 0V600M250 0V600M300 0V600M350 0V600M400 0V600M450 0V600M500 0V600M550 0V600M600 0V600M650 0V600M700 0V600M750 0V600"/>
+  </g>
+  <!-- maze walls -->
+  <g stroke="#e9e2da" stroke-width="10" stroke-linecap="square" fill="none" opacity="0.85">
+    <path d="M100 100H700V500H100Z"/>
+    <path d="M200 100V300H350"/>
+    <path d="M100 400H210M300 400V500"/>
+    <path d="M450 100V250H600"/>
+    <path d="M350 400H550V500"/>
+    <path d="M600 250V400"/>
+  </g>
+  <!-- LiDAR rays -->
+  <g stroke="#f77d26" stroke-width="1.5" opacity="0.35">
+    <path d="M160 450L100 450M160 450L100 400M160 450L200 400M160 450L250 400M160 450L300 420M160 450L300 480M160 450L250 500M160 450L160 500M160 450L105 500"/>
+  </g>
+  <!-- planned path -->
+  <path d="M160 450H230Q255 450 255 425V375Q255 350 280 350H550Q575 350 575 375V425Q575 450 600 450H625Q650 450 650 425V160" stroke="#f77d26" stroke-width="5" stroke-dasharray="14 10" fill="none" stroke-linecap="round"/>
+  <!-- waypoints -->
+  <g fill="#f77d26">
+    <circle cx="255" cy="400" r="7"/><circle cx="415" cy="350" r="7"/><circle cx="575" cy="400" r="7"/><circle cx="650" cy="320" r="7"/>
+  </g>
+  <!-- target object -->
+  <circle cx="650" cy="160" r="26" fill="none" stroke="#f77d26" stroke-width="4"/>
+  <circle cx="650" cy="160" r="10" fill="#f77d26"/>
+  <!-- robot -->
+  <circle cx="160" cy="450" r="26" fill="#2b2520" stroke="#e9e2da" stroke-width="5"/>
+  <path d="M160 450L160 426" stroke="#f77d26" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -57,7 +57,7 @@ const certificates = [
   { label: "Certificate of Achievement — Research, Design, and Development for Global Good (Foothill College, June 2024)", url: "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/#text" },
   { label: "Certificate of Achievement — Software Development in C++ (Foothill College, December 2023)", url: "https://catalog.foothill.edu/degrees-certificates/computer-science/index.html#text" },
   { label: "Certificate of Achievement — Software Development in Python (Foothill College, December 2023)", url: "https://catalog.foothill.edu/degrees-certificates/computer-science/index.html#text" },
-  { label: "Certificate of Achievement — Advanced Software Development (Foothill College, March 2023)", url: "https://catalog.foothill.edu/degrees-certificates/computer-science/index.html#text" },
+  { label: "Certificate of Achievement — Advanced Programming (Foothill College, March 2023)", url: "https://catalog.foothill.edu/degrees-certificates/computer-science/index.html#text" },
   { label: "Certificate of Achievement — Software Development in Java (Foothill College, March 2023)", url: "https://catalog.foothill.edu/degrees-certificates/computer-science/index.html#text" },
   { label: "Certified Onshape Associate — CAD (Onshape, May 2022)", url: "https://learn.onshape.com/courses/certified-onshape-associate" },
   { label: "NESA Lifetime Member (August 2023)" },
@@ -97,31 +97,34 @@ export default function Education() {
               </div>
               <div className="md:col-span-8">
                 <h3 className="font-display text-xl tracking-[0.05em] uppercase text-foreground mb-2">
-                  BS, Electrical Engineering & Computer Science
+                  BS, Computer Science & Electrical Engineering
                 </h3>
-                 <Expandable title="Planned Courses 2026–2027" defaultOpen>
+                <Expandable title="Planned Courses 2026–2027" defaultOpen>
                   <CourseList courses={[
-                    { label: "EE102A (Signals and Systems I)", url: "https://explorecourses.stanford.edu/search?q=EE102A" },
-                    { label: "CS248B (Computer Graphics: Animation and Simulation)", url: "https://stanford-cs248b.github.io/autumn25/" },
-                    { label: "CS137A (Robot Autonomy)", url: "https://stanfordasl.github.io/PoRA-I/aa174a_aut2526/" },
-                    { label: "EE278 (Probability and Statistical Inference)", url: "https://web.stanford.edu/class/ee278/" },
-                    { label: "EE65 (Modern Physics for Engineers)", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&catalog&q=physics+65" },
-                    { label: "CS161 (Design and Analysis of Algorithms)", url: "https://cs161-stanford.github.io/" },
-                    { label: "EE263 (Singular Value Decomposition)", url: "https://ee263.stanford.edu/" },
-                    { label: "CS140E (Operating Systems Implementation)", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&q=CS140E" },
-                    { label: "CS231N (Deep Learning for Computer Vision)", url: "https://cs231n.stanford.edu/" },
-                    { label: "EE102B (Signals and Systems II)", url: "https://explorecourses.stanford.edu/search?q=EE102B" },
-                    { label: "EE142 (Engineering Electromagnetics)", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&q=EE142" },
+                    { label: "Modern Physics for Engineers (EE65)", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&catalog&q=physics+65" },
+                    { label: "Design and Analysis of Algorithms (CS161)", url: "https://cs161-stanford.github.io/" },
+                    { label: "Information Theory (EE276)*", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&q=EE276" },
+                    { label: "Computer Graphics: Rendering, Geometry, & Image Manipulation (CS248A)*", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&q=CS248A" },
+                    { label: "Signals and Systems II (EE102B)", url: "https://explorecourses.stanford.edu/search?q=EE102B" },
+                    { label: "Engineering Electromagnetics (EE142)", url: "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&page=0&q=EE142" },
                   ]} />
                 </Expandable>
-                
-                <Expandable title="Courses 2025–2026" defaultOpen>
+                <Expandable title="Relevant Courses Completed" defaultOpen>
                   <CourseList courses={[
-                    { label: "Quantum Computing (CS259Q)", url: "https://bulletin.stanford.edu/courses/2136071" },
-                    { label: "Machine Learning (CS229)", url: "https://cs229.stanford.edu/" },
+                    { label: "Signals and Systems I (EE102A)", url: "https://explorecourses.stanford.edu/search?q=EE102A" },
+                    { label: "Computer Graphics: Animation and Simulation (CS248B)*", url: "https://stanford-cs248b.github.io/autumn25/" },
+                    { label: "Principles of Robot Autonomy (CS137A)", url: "https://stanfordasl.github.io/PoRA-I/aa174a_aut2526/" },
+                    { label: "Probability and Statistical Inference (EE278)*", url: "https://web.stanford.edu/class/ee278/" },
+                    { label: "Machine Learning (CS229)*", url: "https://cs229.stanford.edu/" },
+                    { label: "Quantum Computing (CS259Q)*", url: "https://bulletin.stanford.edu/courses/2136071" },
                     { label: "Computer Systems from the Ground Up (CS107E)", url: "https://web.stanford.edu/class/cs107e/" },
                     { label: "Circuits I (EE101A)", url: "https://bulletin.stanford.edu/courses/2031031" },
-                    { label: "Automata & Complexity Theory (CS154)", url: "https://bulletin.stanford.edu/courses/1056821" },
+                    { label: "Introduction to Automata and Complexity Theory (CS154)", url: "https://bulletin.stanford.edu/courses/1056821" },
+                  ]} />
+                  <p className="font-mono text-sm text-foreground/50 mt-3">* indicates graduate level</p>
+                </Expandable>
+                <Expandable title="Other Courses Completed">
+                  <CourseList courses={[
                     { label: "Probability for Computer Scientists (CS109)", url: "https://web.stanford.edu/class/cs109/" },
                     { label: "Programming Abstractions (CS106B)", url: "https://web.stanford.edu/class/cs106b/" },
                     { label: "Enrichment Adventures in Programming Abstractions (CS106M)", url: "https://web.stanford.edu/class/cs106m/syllabus" },

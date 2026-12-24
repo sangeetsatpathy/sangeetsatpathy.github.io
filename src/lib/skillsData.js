@@ -17,6 +17,7 @@ export const skillCategories = [
       "NumPy",
       "OpenCV",
       "Matplotlib",
+      "MATLAB",
     ],
   },
   {
@@ -28,6 +29,15 @@ export const skillCategories = [
       "Electrical Wiring & Soldering",
       "Kinematics",
       "Machining (Lathe, Mill)",
+      "Robot Operating System (ROS)",
+      "State Estimation",
+      "Localization Algorithms",
+      "Kalman Filter",
+      "Wiener Filter",
+      "Probability & Inference Theory",
+      "Signal Processing",
+      "Graphics",
+      "Physics-based Simulation",
     ],
   },
   {
@@ -57,6 +67,7 @@ export const skillCategories = [
       "Node.js",
       "Git",
       "AWS EC2",
+      "Java SpringBoot",
     ],
   },
   {
@@ -71,6 +82,7 @@ export const skillCategories = [
       "IoT",
       "RF Protocols",
       "Serial Communication (SPI, I2C, UART)",
+      "Digital Signal Processing",
     ],
   },
 ];

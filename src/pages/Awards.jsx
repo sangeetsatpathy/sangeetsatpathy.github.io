@@ -36,6 +36,11 @@ const awards = [
     description: "First-place victory at the 2024 FIRST Robotics Competition Idaho Regional as Machinist, CAD Designer, and strategic lead, securing a spot at the World Championships.",
   },
   {
+    title: "Adams Eagle Scout Service Project of the Year — 2024 Pacific Skyline Council Winner",
+    date: "February 2024",
+    description: "Sole recipient, recognized for exceptional service and impact among all Eagle Scout projects that year.",
+  },
+  {
     title: "VMware Hacks — Team MVP & Biggest Social Impact",
     date: "August 2021",
     description: "Individual MVP award and team award for developing 'QuestLocale', a platform connecting elderly users with gig workers for care-related tasks.",
